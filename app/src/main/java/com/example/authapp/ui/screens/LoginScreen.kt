@@ -1,21 +1,25 @@
 package com.example.authapp.ui.screens
 
 import android.widget.Toast
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Login
+import androidx.compose.material.icons.filled.Send
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.authapp.ui.components.CustomButton
@@ -37,7 +41,6 @@ fun LoginScreen(
     val authState = viewModel.authState.value
     val uiState = viewModel.loginUiState.value
 
-    // Manejo de efectos secundarios (navegación y mensajes)
     LaunchedEffect(authState) {
         when (authState) {
             is AuthState.Success -> {
@@ -70,35 +73,39 @@ fun LoginScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
-        contentAlignment = Alignment.Center
+            .background(Color(0xFF1F1B24))
+            .padding(horizontal = 32.dp, vertical = 40.dp),
+        contentAlignment = Alignment.TopCenter
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+            verticalArrangement = Arrangement.Top
         ) {
-            // Título
             Text(
-                text = "Bienvenido",
-                fontSize = 32.sp,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
+                text = "SING IN SING OUT",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Black,
+                fontFamily = FontFamily.Monospace,
+                color = Color(0xFFBB86FC),
+                modifier = Modifier.padding(bottom = 8.dp)
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+
 
             Text(
-                text = "Inicia sesión para continuar",
-                fontSize = 16.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                text = "INICIA SESION",
+                fontSize = 12.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = Color.White,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 24.dp)
             )
 
-            Spacer(modifier = Modifier.height(48.dp))
-
-            // Campo de Email
             CustomTextField(
                 value = uiState.email,
                 onValueChange = { viewModel.updateLoginEmail(it) },
@@ -107,25 +114,26 @@ fun LoginScreen(
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Default.Email,
-                        contentDescription = "Email Icon"
+                        contentDescription = "Email Icon",
+                        tint = Color(0xFFBB86FC)
                     )
                 },
                 errorMessage = uiState.emailError,
                 keyboardType = KeyboardType.Email
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
-            // Campo de Contraseña
             CustomTextField(
                 value = uiState.password,
                 onValueChange = { viewModel.updateLoginPassword(it) },
-                label = "Contraseña",
+                label = "Password",
                 modifier = Modifier.fillMaxWidth(),
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Default.Lock,
-                        contentDescription = "Password Icon"
+                        contentDescription = "Password Icon",
+                        tint = Color(0xFFBB86FC)
                     )
                 },
                 isPassword = true,
@@ -135,23 +143,24 @@ fun LoginScreen(
                 keyboardType = KeyboardType.Password
             )
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(48.dp))
 
-            // Botón de Login con CustomButton
             CustomButton(
-                text = "Iniciar Sesión",
+                text = "Sing In",
                 onClick = { viewModel.login() },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp),
                 isLoading = authState is AuthState.Loading,
-                icon = Icons.Default.Login,
+                icon = Icons.Default.Send,
                 enabled = authState !is AuthState.Loading
+
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
-            // Link a Registro con CustomTextButton
             CustomTextButton(
-                text = "¿No tienes cuenta? Regístrate",
+                text = " Crear una nueva cuenta",
                 onClick = onNavigateToRegister,
                 isLoading = false
             )
